@@ -1,0 +1,121 @@
+openapi: 3.0.0
+
+info:
+  title: User Registration API
+  version: 1.0.0
+  description: API endpoint for registering new users
+
+servers:
+  - url: https://api.example.com
+
+paths:
+  /api/users/register:
+    post:
+      summary: Register a new user
+      description: Creates a new user account and sends a confirmation email.
+
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+
+            example:
+              username: johndoe
+              email: johndoe@example.com
+              password: SecurePass123
+
+      responses:
+        '201':
+          description: User registered successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegisterResponse'
+
+        '400':
+          description: Invalid request data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+        '409':
+          description: Username or email already exists
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+components:
+  schemas:
+
+    RegisterRequest:
+      type: object
+      required:
+        - username
+        - email
+        - password
+
+      properties:
+        username:
+          type: string
+          description: Unique username
+
+        email:
+          type: string
+          format: email
+          description: User email address
+
+        password:
+          type: string
+          format: password
+          description: Password with minimum length of 8 characters
+
+    User:
+      type: object
+
+      properties:
+        id:
+          type: integer
+
+        username:
+          type: string
+
+        email:
+          type: string
+
+        created_at:
+          type: string
+          format: date-time
+
+        role:
+          type: string
+
+    RegisterResponse:
+      type: object
+
+      properties:
+        message:
+          type: string
+
+        user:
+          $ref: '#/components/schemas/User'
+
+    Error:
+      type: object
+
+      properties:
+        error:
+          type: string
+
+        message:
+          type: string
